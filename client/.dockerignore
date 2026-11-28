@@ -1,0 +1,55 @@
+# Version control
+.git
+.gitignore
+.gitattributes
+
+# Docker files
+Dockerfile*
+docker-compose*
+.dockerignore
+
+# Dependencies & npm caches (package.json and package-lock.json stay included)
+node_modules/
+.npm/
+npm-debug.log*
+
+# Vite build outputs & local caches
+dist/
+dist-ssr/
+.vite/
+
+# Environment variables & secrets (Vite uses VITE_ prefixed env files)
+.env
+.env.*
+!.env.example
+*.local
+
+# Test & linter caches
+coverage/
+.nyc_output/
+.eslintcache
+
+# Logs & temporary files
+logs/
+*.log
+tmp/
+temp/
+
+# Tests & documentation
+tests/
+__tests__/
+*.test.js
+*.test.jsx
+*.spec.js
+*.spec.jsx
+README.md
+LICENSE
+docs/
+
+# IDE & OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
