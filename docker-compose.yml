@@ -1,3 +1,4 @@
+
 services:
   server:
     build:
@@ -5,10 +6,7 @@ services:
       dockerfile: Dockerfile
       network: host
     container_name: server
-    ports:
-      - "4000:4000"
-    networks:
-      - fullstack-net
+    network_mode: host
     restart: unless-stopped
 
   client:
@@ -17,14 +15,8 @@ services:
       dockerfile: Dockerfile
       network: host
     container_name: client
-    ports:
-      - "5173:3000"
-    networks:
-      - fullstack-net
+    network_mode: host
+    command: ["serve", "-s", "dist", "-l", "5173"]
     restart: unless-stopped
     depends_on:
       - server
-
-networks:
-  fullstack-net:
-    driver: bridge
